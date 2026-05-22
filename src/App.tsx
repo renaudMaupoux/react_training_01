@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-import type { Assignments } from './types'
+import type { Assignment } from './schemas'
+import { AssignmentSchema } from './schemas'
+import { z } from 'zod'
 import AssignmentList from './components/AssignmentList'
 import AssignmentCreate from './components/AssignmentCreate'
 import AssignmentTags from './components/AssignmentTags'
 
 function App() {
-  const [allTodos, setAllTodos] = useState<Assignments[]>([])
-  const [todos, setTodos] = useState<Assignments[]>([])
+  const [allTodos, setAllTodos] = useState<Assignment[]>([])
+  const [todos, setTodos] = useState<Assignment[]>([])
   const [inputValue, setInputValue] = useState('')
 
   useEffect(() => {
@@ -15,20 +17,27 @@ function App() {
       try {
         const response = await fetch('http://localhost:3001/assignments')
         const data = await response.json()
-        setAllTodos(data)
-        setTodos(data)
+
+        // Valider les données reçues de l'API avec Zod
+        const assignments = z.array(AssignmentSchema).parse(data)
+        setAllTodos(assignments)
+        setTodos(assignments)
       } catch (error) {
-        console.error('Erreur lors de la récupération des données :', error)
+        if (error instanceof z.ZodError) {
+          console.error('Erreur de validation des données :', error.issues)
+        } else {
+          console.error('Erreur lors de la récupération des données :', error)
+        }
       }
     }
 
     retrieveData()
   }, [])
 
-    const listTags = ['all',...new Set(allTodos.flatMap(todo => todo.tags))]
+  const listTags = ['all',...new Set(allTodos.flatMap(todo => todo.tags))]
   const addTodo = () => {
     if (inputValue.trim() === '') return
-    const newTodo: Assignments = {
+    const newTodo: Assignment = {
       id: Date.now(),
       title: inputValue,
       completed: false,

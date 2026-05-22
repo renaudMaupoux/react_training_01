@@ -1,13 +1,4 @@
-import type { Assignment } from '../types'
-
-
-interface AssignmentCreateProps {
-  
-  handleKeyPress: (e: React.KeyboardEvent<HTMLInputElement>) => void;
-  setInputValue: React.Dispatch<React.SetStateAction<string>>;
-  inputValue: string;
-  addTodo: () => void;
-}
+import type { AssignmentCreateProps } from '../schemas'
 
 function AssignmentCreate({  handleKeyPress, setInputValue, inputValue, addTodo }: AssignmentCreateProps) {
   return (

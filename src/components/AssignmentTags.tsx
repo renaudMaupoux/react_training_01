@@ -1,10 +1,4 @@
-import type { Assignment } from '../types'
-
-
-interface AssignmentTagsProps {
-  listTags: string[];
-  onTagClick: (tag: string) => void;
-}
+import type { AssignmentTagsProps } from '../schemas'
 
 function AssignmentTags({ listTags, onTagClick }: AssignmentTagsProps) {
   return (

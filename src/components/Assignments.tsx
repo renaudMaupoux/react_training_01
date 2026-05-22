@@ -1,10 +1,4 @@
-import type { Assignment } from '../types'
-
-interface AssignmentListProps {
-  todos: Assignment[];
-  toggleTodo: (id: number) => void;
-  deleteTodo: (id: number) => void;
-}
+import type { AssignmentListProps } from '../schemas'
 
 
 function Assignments({ todos, toggleTodo, deleteTodo }: AssignmentListProps) {
