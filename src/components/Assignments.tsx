@@ -1,16 +1,11 @@
-import type { Assignment } from '../types'
+import { useTodo } from '../context/TodoContext'
 
-interface AssignmentListProps {
-  todos: Assignment[];
-  toggleTodo: (id: number) => void;
-  deleteTodo: (id: number) => void;
-}
+function Assignments() {
+  const { todos, toggleTodo, deleteTodo } = useTodo()
 
-
-function Assignments({ todos, toggleTodo, deleteTodo }: AssignmentListProps) {
   return (
     <>
-      {Array.isArray(todos) && todos.map(todo => (
+      {todos?.map(todo => (
         <li key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
           <input
             type="checkbox"
@@ -24,8 +19,8 @@ function Assignments({ todos, toggleTodo, deleteTodo }: AssignmentListProps) {
               <span key={tag} className="todo-tag">{tag}</span>
             ))}
           </div>
-          <button 
-            onClick={() => deleteTodo(todo.id)} 
+          <button
+            onClick={() => deleteTodo(todo.id)}
             className="delete-button"
           >
             ✕
@@ -33,10 +28,8 @@ function Assignments({ todos, toggleTodo, deleteTodo }: AssignmentListProps) {
         </li>
       ))}
     </>
-  );
+  )
 }
 
 export default Assignments
-
-
 

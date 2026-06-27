@@ -1,24 +1,16 @@
-import type { Assignment } from '../types'
+import { useTodo } from '../context/TodoContext'
 import Assignments from './Assignments'
 
-interface AssignmentListProps {
-  todos: Assignment[];
-  toggleTodo: (id: number) => void;
-  deleteTodo: (id: number) => void;
-}
+function AssignmentList() {
+  const { todos } = useTodo()
 
-function AssignmentList({ todos, toggleTodo, deleteTodo }: AssignmentListProps) {
   return (
     <div className="todos-container">
       {todos.length === 0 ? (
         <p className="empty-message">Aucune tâche pour le moment 🎉</p>
       ) : (
         <ul className="todos-list">
-         <Assignments 
-          todos={todos}
-          toggleTodo={toggleTodo}
-          deleteTodo={deleteTodo}
-         />
+          <Assignments />
         </ul>
       )}
     </div>
